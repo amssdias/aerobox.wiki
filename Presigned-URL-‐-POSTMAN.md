@@ -67,3 +67,8 @@ After obtaining the presigned URL, you can upload the file:
 #### 4. Response:
 
 - A successful upload will return a status code 200 OK or 204 No Content.
+
+### Notes
+- **Authentication:** Ensure you are logged in to generate the presigned URL.
+- **Expiration:** The presigned URL will expire after a set period (default is 1 hour). Make sure to upload the file before the URL expires.
+- **File Name:** The file name specified in the presigned URL request must match the file being uploaded.
