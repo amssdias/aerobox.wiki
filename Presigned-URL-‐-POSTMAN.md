@@ -51,16 +51,19 @@ To obtain a presigned URL for uploading a file:
 
 After obtaining the presigned URL, you can upload the file:
 
-Make a PUT Request:
+#### 1. Make a PUT Request:
 
-URL: Use the URL provided in the response of the previous request.
-Method: PUT.
-Headers:
+- **URL:** Use the URL provided in the response of the previous request.
+- **Method:** `PUT`.
 
-If the presigned URL includes specific headers (e.g., Content-Type), include them in your request.
-Body:
+#### 2. Headers:
 
-Select the Body tab in Postman, choose binary, and upload the file you wish to upload.
-Response:
+- If the presigned URL includes specific headers (e.g., Content-Type), include them in your request.
 
-A successful upload will return a status code 200 OK or 204 No Content.
+#### 3. Body:
+
+- Select the Body tab in Postman, choose binary, and upload the file you wish to upload.
+
+#### 4. Response:
+
+- A successful upload will return a status code 200 OK or 204 No Content.
