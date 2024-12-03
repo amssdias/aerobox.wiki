@@ -1,0 +1,1 @@
+Welcome to the Aerobox API documentation. Here, you'll find detailed information about the available endpoints, request/response formats, and usage examples.
