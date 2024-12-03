@@ -24,7 +24,7 @@ Authorization: Token <your-token>
 ## 👤 Users App
 
 ### Base URL
-`users/`
+`api/users/`
 
 ### 🛠️ Authentication
 
@@ -42,7 +42,7 @@ Authorization: Token <your-token>
 
 2. Logout User (TODO)
 
-- **Endpoint:** POST `users/logout/`
+- **Endpoint:** POST `api/users/logout/`
 - **Description:** Invalidates the current token.
 - **Headers:**
 http
@@ -54,7 +54,7 @@ Authorization: Token <your-token>
 
 1. Create User
 
-- **Endpoint:** POST `/users/`
+- **Endpoint:** POST `api/users/`
 - **Description:** Creates a new user account.
 - **Request Body:**
 ```json
@@ -79,13 +79,13 @@ Authorization: Token <your-token>
 
 ### Base URL
 
-`cloud_storage/`
+`api/cloud/`
 
 ### 🛠️ Presigned URLs
 
 Get Presigned Upload URL
 
-- **Endpoint:** GET `cloud_storage/get_s3_presigned_url/`
+- **Endpoint:** GET `api/cloud/get_s3_presigned_url/`
 - **Description:** Retrieves a presigned URL for uploading files directly to cloud storage.
 - **Headers:**
 ```http
