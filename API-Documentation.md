@@ -30,7 +30,7 @@ Authorization: Token <your-token>
 
 1. Login User
 
-- **Endpoint:** POST `api-auth/`
+- **Endpoint:** POST `api/users/login/`
 - **Description:** Authenticates a user and provides a token for future requests.
 - **Request Body:**
 ```json
