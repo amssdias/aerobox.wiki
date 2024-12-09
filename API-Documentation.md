@@ -8,7 +8,7 @@ The Aerobox API is built using Django REST Framework (DRF) to provide a robust b
 
 ## 🔧 General Guidelines
 
-**Authentication:** All endpoints, unless stated otherwise, require token-based authentication (e.g., DRF's Token Authentication or JWT). Include the Authorization header in your requests:
+- **Authentication:** All endpoints, unless stated otherwise, require token-based authentication (e.g., DRF's Token Authentication or JWT). Include the Authorization header in your requests:
 ```http
 Authorization: Token <your-token>
 ```
