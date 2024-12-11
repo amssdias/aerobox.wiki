@@ -28,19 +28,19 @@ Authorization: Token <your-token>
 
 ### 🛠️ Authentication
 
-1. Login User
+#### Login User
 
 - **Endpoint:** POST `api/users/login/`
 - **Description:** Authenticates a user and provides a token for future requests.
-- **Request Body:**
+##### **Request Body:**
 ```json
 {
     "username": "user",
     "password": "mypassword"
 }
 ```
-
-2. Logout User (TODO)
+---
+#### Logout User (TODO)
 
 - **Endpoint:** POST `api/users/logout/`
 - **Description:** Invalidates the current token.
@@ -49,6 +49,7 @@ http
 ```
 Authorization: Token <your-token>
 ```
+
 
 ### 👥 User Management
 
