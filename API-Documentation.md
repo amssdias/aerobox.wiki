@@ -3,7 +3,7 @@
 The Aerobox API is built using Django REST Framework (DRF) to provide a robust backend for user authentication and file management.
 
 ### Base URL
-- **Development:** http://127.0.0.1:8000/api/
+- **Development:** http://127.0.0.1:8000/
 - **Production:** ...
 
 ## 🔧 General Guidelines
