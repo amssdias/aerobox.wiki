@@ -64,9 +64,8 @@ Before running Docker Compose, create a .env file in the root directory of your 
 
 ```env
 # Database credentials
-MYSQL_USER=<your-mysql-user>
-MYSQL_PASSWORD=<your-mysql-password>
-MYSQL_ROOT_PASSWORD=<your-mysql-root-password>
+DB_USER=<your-mysql-user>
+DB_PASSWORD=<your-mysql-password>
 
 # Django application secrets
 SECRET_KEY=<your-django-secret-key>
