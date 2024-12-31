@@ -54,3 +54,49 @@ docker build -f deployments/development/Dockerfile -t aerobox .
 docker run -p 8000:8000 aerobox
 ```
 
+# Docker Compose Documentation
+
+This section explains the setup and usage of the docker-compose.yml file for running the Django application alongside its dependencies in a Docker environment.
+
+## Prerequisite: Create a .env File
+
+Before running Docker Compose, create a .env file in the root directory of your project with the following variables:
+
+```env
+# Database credentials
+MYSQL_USER=<your-mysql-user>
+MYSQL_PASSWORD=<your-mysql-password>
+MYSQL_ROOT_PASSWORD=<your-mysql-root-password>
+
+# Django application secrets
+SECRET_KEY=<your-django-secret-key>
+
+# AWS S3 Configuration (if applicable)
+AWS_ACCESS_KEY_ID=<your-aws-access-key-id>
+AWS_SECRET_ACCESS_KEY=<your-aws-secret-access-key>
+AWS_STORAGE_BUCKET_NAME=<your-s3-bucket-name>
+AWS_S3_BUCKET_REGION=<your-s3-bucket-region>
+AWS_S3_BUCKET_FOLDER=<your-s3-bucket-folder>
+```
+
+Replace <your-value> placeholders with actual values for your setup.
+
+## Docker Compose Commands
+
+### Build Only
+
+```docker
+docker-compose -f docker-compose.dev.yml build
+```
+
+### Build and Run the Containers
+
+```docker
+docker-compose -f docker-compose.dev.yml up
+```
+
+### Stop the Containers
+
+```docker
+docker-compose -f docker-compose.dev.yml stop
+```
