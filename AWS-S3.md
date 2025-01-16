@@ -71,6 +71,16 @@ AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
 ```
 
+Your `.env` file should look like this:
+
+```env
+SECRET_KEY=<your-django-secret-key>
+AWS_ACCESS_KEY_ID=<your-aws-access-key-id>
+AWS_SECRET_ACCESS_KEY=<your-aws-secret-access-key>
+AWS_STORAGE_BUCKET_NAME=<your-bucket-name>
+AWS_S3_REGION_NAME=<your-region-name>
+```
+
 ## Retrieve AWS Credentials for an Existing IAM User
 
 If you already have an IAM user and need to retrieve or regenerate credentials, follow these steps:
