@@ -8,8 +8,33 @@ The subscription system uses a set of statuses to define the lifecycle of a user
 - `expired`: The subscription has naturally ended after reaching its `end_date`.
 - `canceled`: The subscription was explicitly terminated by the user before its `end_date`.
 
-Active → Expired: The subscription ends when the end_date passes.
-Active → Canceled: The user cancels the subscription early.
-Inactive → Active: A queued subscription becomes active when start_date is reached.
-Inactive → Canceled: A queued subscription is canceled before activation.
+## Lifecycle Transitions
+
+1. `active` → `expired`
+
+- **When:** The subscription naturally ends after its `end_date`.
+- **Action:** No further user activity is possible. The subscription becomes archival.
+- **Example:**
+  - User subscribes to a monthly plan starting on January 1. The plan ends on January 31 and transitions to `expired`.
+
+2. `active` → `canceled`
+
+- **When:** The user cancels the subscription before its natural end.
+- **Action:** The subscription is terminated immediately or at the end of the current cycle (based on policy).
+- **Example:**
+  - User subscribes to a yearly plan starting on January 1. They cancel on March 15, and the subscription becomes `canceled`.
+
+3. `inactive ` → `active`
+
+- **When:** A queued subscription reaches its `start_date`.
+- **Action:** The subscription is activated, allowing the user to use the plan's features.
+- **Example:**
+  - User upgrades their subscription to a new plan starting next month. The new subscription becomes active on February 1.
+
+4. `inactive ` → `canceled`
+
+- **When:** The user cancels a queued or paused subscription before activation.
+- **Action:** The subscription is discarded and marked as canceled.
+- **Example:**
+  - User queues an upgrade for March 1 but decides to cancel it before it starts.
 
