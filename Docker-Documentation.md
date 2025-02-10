@@ -76,6 +76,24 @@ AWS_SECRET_ACCESS_KEY=<your-aws-secret-access-key>
 AWS_STORAGE_BUCKET_NAME=<your-s3-bucket-name>
 AWS_S3_BUCKET_REGION=<your-s3-bucket-region>
 AWS_S3_BUCKET_FOLDER=<your-s3-bucket-folder>
+
+# Email MailTrap settings
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=sandbox.smtp.mailtrap.io
+EMAIL_HOST_USER=api
+EMAIL_HOST_PASSWORD=<email-host-password>
+DEFAULT_FROM_EMAIL=noreply@demomailtrap.com
+
+# Redis
+REDIS_PROTOCOL=redis
+REDIS_PASSWORD=myredispassword
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_DB_CELERY=0
+
+# CSRF AND CORS
+CSRF_TRUSTED_ORIGINS=http://localhost.com,https://localhost.com
+CORS_ALLOWED_ORIGINS=http://localhost.com,https://localhost.com
 ```
 
 Replace <your-value> placeholders with actual values for your setup.
