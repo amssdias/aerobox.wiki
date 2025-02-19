@@ -94,6 +94,9 @@ REDIS_DB_CELERY=0
 # CSRF AND CORS
 CSRF_TRUSTED_ORIGINS=http://localhost.com,https://localhost.com
 CORS_ALLOWED_ORIGINS=http://localhost.com,https://localhost.com
+
+# STRIPE KEYS
+STRIPE_SECRET_KEY=<your-stripe-secret-key>
 ```
 
 Replace <your-value> placeholders with actual values for your setup.
