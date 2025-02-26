@@ -54,7 +54,7 @@ EMAIL_HOST_USER=<email-host-user>
 EMAIL_HOST_PASSWORD=<email-host-password>
 DEFAULT_FROM_EMAIL=<default-from-email>
 ```
-➡️ How Mailtrap Works
+➡️ [How Mailtrap Works](https://github.com/amssdias/aerobox/wiki/Emails#heres-an-example-env-file-for-a-mailtrap-account)
 
 🔹 **CSRF & CORS**
 ```env
