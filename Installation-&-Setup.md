@@ -34,7 +34,7 @@ AWS_STORAGE_BUCKET_NAME=<aws-storage-bucket-name>
 AWS_S3_BUCKET_REGION=<aws-s3-bucket-region>
 AWS_S3_BUCKET_FOLDER=<aws-s3-bucket-folder>
 ```
-➡️ Learn how to get AWS credentials
+➡️ [Learn how to get AWS credentials](https://github.com/amssdias/aerobox/wiki/AWS-S3#how-to-retrieve-and-manage-aws-credentials)
 
 🔹 **Redis Configuration**
 ```env
