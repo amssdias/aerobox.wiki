@@ -1,4 +1,4 @@
-# Dockerfile
+# 🐳 Dockerfile
 
 This document explains the structure and usage of the Dockerfile located in the `deployments/development/` directory for building and running the Django project in a Docker container.
 
@@ -54,7 +54,7 @@ docker build -f deployments/development/Dockerfile -t aerobox .
 docker run -p 8000:8000 aerobox
 ```
 
-# Docker Compose Documentation
+# 🐳 Docker Compose Documentation
 
 This section explains the setup and usage of the docker-compose.yml file for running the Django application alongside its dependencies in a Docker environment.
 
