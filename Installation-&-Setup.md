@@ -67,3 +67,4 @@ CORS_ALLOWED_ORIGINS=http://localhost.com,https://localhost.com
 STRIPE_SECRET_KEY=<stripe-secret-key>
 STRIPE_WEBHOOK_SECRET=<stripe-webhook-secret>
 ```
+➡️ [How to Get Stripe Credentials](https://github.com/amssdias/aerobox/wiki/Stripe#integrating-stripe-with-the-project)
