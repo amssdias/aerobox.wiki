@@ -58,45 +58,44 @@ docker run -p 8000:8000 aerobox
 
 This section explains the setup and usage of the docker-compose.yml file for running the Django application alongside its dependencies in a Docker environment.
 
-## Prerequisite: Create a .env File
+## 📌 Prerequisite: Create a .env File
 
-Before running Docker Compose, create a .env file in the root directory of your project with the following variables:
+Before running Docker Compose, you must create a .env file in the root directory of your project.
+If you’re unsure about setting up environment variables, refer to the [Installation & Setup Guide](https://github.com/amssdias/aerobox/wiki/Installation-&-Setup#2%EF%B8%8F%E2%83%A3-configure-environment-variables).
+
+### 🔹 Required Environment Variables for Docker Compose
+
+Below is a minimal .env file containing only the essential values needed for running the application with Docker Compose:
 
 ```env
 # Database credentials
-DB_USER=<your-postgres-user>
-DB_PASSWORD=<your-postgres-password>
+DB_USER=aerobox
+DB_PASSWORD=supersecurepassword
 
 # Django application secrets
-SECRET_KEY=<your-django-secret-key>
+SECRET_KEY=<my-very-secret-key>
 
-# AWS S3 Configuration (if applicable)
-AWS_ACCESS_KEY_ID=<your-aws-access-key-id>
-AWS_SECRET_ACCESS_KEY=<your-aws-secret-access-key>
-AWS_STORAGE_BUCKET_NAME=<your-s3-bucket-name>
-AWS_S3_BUCKET_REGION=<your-s3-bucket-region>
-AWS_S3_BUCKET_FOLDER=<your-s3-bucket-folder>
+# AWS S3 Configuration
+AWS_ACCESS_KEY_ID=<my-aws-access-key>
+AWS_SECRET_ACCESS_KEY=<my-aws-secret-key>
+AWS_STORAGE_BUCKET_NAME=<my-s3-bucket>
+AWS_S3_BUCKET_REGION=us-east-1
 
-# Email MailTrap settings
-EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-EMAIL_HOST=sandbox.smtp.mailtrap.io
-EMAIL_HOST_USER=api
-EMAIL_HOST_PASSWORD=<email-host-password>
-DEFAULT_FROM_EMAIL=noreply@demomailtrap.com
-
-# Redis
-REDIS_PROTOCOL=redis
-REDIS_PASSWORD=myredispassword
+# Redis Configuration
 REDIS_HOST=redis
-REDIS_PORT=6379
 REDIS_DB_CELERY=0
 
-# CSRF AND CORS
-CSRF_TRUSTED_ORIGINS=http://localhost.com,https://localhost.com
-CORS_ALLOWED_ORIGINS=http://localhost.com,https://localhost.com
+# Email configuration
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_PORT=587
+EMAIL_HOST=<email-host>
+EMAIL_HOST_USER=<email-host-user>
+EMAIL_HOST_PASSWORD=<email-host-password>
+DEFAULT_FROM_EMAIL=<default-from-email>
 
-# STRIPE KEYS
-STRIPE_SECRET_KEY=<your-stripe-secret-key>
+# Stripe API Keys
+STRIPE_SECRET_KEY=my-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=my-stripe-webhook-secret
 ```
 
 Replace <your-value> placeholders with actual values for your setup.
