@@ -1,53 +1,71 @@
-# Integrating Stripe with the Project
+# 💳 Stripe Integration Guide
+This document explains how Stripe is integrated into our Django project for customer management, subscription handling, and payment processing.
 
-To integrate Stripe with our Django project, we need to first create a Stripe account. Once the account is created, we must obtain the **Stripe Secret Key** from the Stripe dashboard and store it in our project's environment variables.
+## 🚀 Getting Started
+To integrate Stripe, you need to create a Stripe account and retrieve your API keys.
 
-### Steps:
-1. Retrieve your **Stripe Secret Key** from the Stripe dashboard.
-2. Store the key in the `.env` file:
+### 1️⃣ Obtain Your Stripe API Keys
 
-   ```env
-   STRIPE_SECRET_KEY=sk_live_XXXXXXXXXXXXXXXXXXXXXXXX
-   ```
+1. Log in to your [Stripe Dashboard](https://dashboard.stripe.com/).
+2. Navigate to Developers → API Keys.
+3. Copy the Secret Key and Webhook Secret (for handling Stripe events).
 
-This secret key will be used to authenticate API requests to Stripe.
+### 2️⃣ Store API Keys in Environment Variables
+Add the keys to your .env file:
 
+```env
+# Stripe API Keys
+STRIPE_SECRET_KEY=sk_live_XXXXXXXXXXXXXXXXXXXXXXXX
+STRIPE_WEBHOOK_SECRET=whsec_XXXXXXXXXXXXXXXXXXXXX
+```
 
-# Customers
+## 👤 Customers in Stripe
 
-For each user created in our Django project, we will create a corresponding customer in Stripe. This ensures that each user has a unique record in Stripe, which we will use for subscription management and payment tracking.
+Every user in our Django app is associated with a Stripe customer.
 
-### Customer Creation:
-When a user registers in our Django app, we create a customer in Stripe with the following details:
-- **Email**: User's email address
-- **Metadata**: Includes the user ID from our database
+### 🔹 When is a Customer Created?
+A Stripe customer is created when a new user registers in our app. The customer is created with:
 
-We store the **Stripe customer ID** in our database for later use in subscription management.
+- **Email** → User’s registered email
+- **Metadata** → Stores user_id from our database
+- **Stripe Customer ID** → Stored in our database for future reference
 
-# Products
+## 📦 Products & Subscription Plans
 
-In Stripe, a **Product** represents a service we offer for subscription. Each product defines a pricing plan that users can subscribe to.
+Stripe Products represent the services or subscription plans we offer. Each Product has an associated Price ID that determines the cost.
 
-### Creating Products
-We will create products in Stripe to represent the subscription plans we offer. Each product will have:
-- **Name**: The plan name
-- **Description**: A brief description of what the plan includes
-- **Recurring Pricing**: Monthly or yearly
-- **Metadata**: Any additional details we may need
+### 🔹 Creating Products in Stripe
+You can create products via the Stripe Dashboard or via API.
 
-### Example Products
+#### Example Plans
 
-#### **Basic Plan**
-- Name: `Basic Subscription`
-- Description: `Allows users to store up to 100GB of data.`
-- Price: `$5 per month`
-- Stripe Pricing ID: `price_1XYZ12345` (this ID will be stored in our database)
+| **Plan Name**    | **Description**   | **Price**     | **Stripe Price ID** |
+|--------------|---------------|-----------|-----------------|
+| **Basic Plan**   | 100GB storage | 5€/month  | price_4123412   |
+| **Premium Plan** | 1TB storage   | 15€/month | price_1234123   |
 
-#### **Premium Plan**
-- Name: `Premium Subscription`
-- Description: `Allows users to store up to 1TB of data.`
-- Price: `$15 per month`
-- Stripe Pricing ID: `price_1XYZ67890`
+👉 Store the Stripe Price ID in the database to associate it with a plan.
 
-We store the **price ID** in our database to associate it with the plan.
+## 🔄 Handling Payments & Webhooks
 
+### ✅ Payment Flow
+1. User selects a subscription plan in our app.
+2. We use Stripe’s Checkout Session or PaymentIntent API to process the payment.
+3. Stripe confirms the payment and triggers a webhook event.
+4. The webhook updates the user's subscription status in our database.
+
+### ⚠️ Handling Stripe Webhooks in Django
+
+Stripe sends webhook events when payments succeed, fail, or subscriptions are canceled.
+
+#### 📌 Webhook Events We Handle:
+
+- `invoice.payment_succeeded` → Confirms a successful payment
+- `customer.subscription.updated` → Updates user’s subscription details
+- `customer.subscription.deleted` → Cancels a user’s subscription
+
+##### 👉 Webhook URL:
+
+Set up the webhook URL in **Stripe Dashboard**:
+
+`https://yourdomain.com/api/stripe/webhook/`
