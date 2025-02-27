@@ -12,7 +12,7 @@ Here, you'll find detailed documentation on how to install, configure, and use A
 
 ### ⚙️ **Configuration**
 - [AWS Credentials & S3 Storage](https://github.com/amssdias/aerobox/wiki/AWS-S3)
-- [Stripe API & Webhooks](https://github.com/amssdias/aerobox/wiki/Stripe)
+- [Stripe API & Webhooks](https://github.com/amssdias/aerobox/wiki/%F0%9F%92%B3-Stripe)
 - [Email & Mailtrap Setup](https://github.com/amssdias/aerobox/wiki/Emails)
 
 
