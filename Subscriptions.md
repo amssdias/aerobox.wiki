@@ -37,6 +37,7 @@ The subscription system uses a set of statuses to define the lifecycle of a user
 - **Action:** The subscription is discarded and marked as canceled.
 - **Example:**
   - User queues an upgrade for March 1 but decides to cancel it before it starts.
+  - User payment failed all attempts.
 
 5. `active` → `inactive`
 
