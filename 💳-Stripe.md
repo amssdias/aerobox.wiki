@@ -37,6 +37,7 @@ To ensure smooth subscription management and payment handling, make sure the fol
 - Ensure that invoice links are included in your customer communication (emails, UI, or support responses).
 - You can retrieve these URLs via the Stripe API (invoice.hosted_invoice_url).
 
+
 By correctly setting up these configurations, you ensure a more reliable billing experience for your users and minimize disruptions due to failed payments.
 
 ## 👤 Customers in Stripe
