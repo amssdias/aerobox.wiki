@@ -34,7 +34,7 @@ To ensure smooth subscription management and payment handling, make sure the fol
 - Pause the subscription (temporarily halts access until payment is resolved).
 - Set this under Billing → Subscriptions → Manage Failed Payments in Stripe.
 
-###3️⃣ Invoice URLs for Users
+### 3️⃣ Invoice URLs for Users
 - Enable hosted invoice pages so users can access, view, and pay invoices directly via Stripe.
 - Ensure that invoice links are included in your customer communication (emails, UI, or support responses).
 - You can retrieve these URLs via the Stripe API (invoice.hosted_invoice_url).
