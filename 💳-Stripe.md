@@ -19,6 +19,28 @@ STRIPE_SECRET_KEY=sk_live_XXXXXXXXXXXXXXXXXXXXXXXX
 STRIPE_WEBHOOK_SECRET=whsec_XXXXXXXXXXXXXXXXXXXXX
 ```
 
+## 🔧 Stripe Configuration Requirements
+
+To ensure smooth subscription management and payment handling, make sure the following settings are properly configured in your Stripe account:
+
+### 1️⃣ Failed Payment Retries
+- Configure the number of days and attempts for retrying failed payments under Billing → Subscriptions → Retry Rules in your Stripe Dashboard.
+- Define whether to cancel, pause, or mark the subscription as unpaid after all retry attempts are exhausted.
+
+### 2️⃣ Subscription Status After Failed Payments
+- Decide how subscriptions should behave when all retry attempts fail:
+- Cancel the subscription (removes access).
+- Mark as unpaid (keeps the subscription but prevents new charges).
+- Pause the subscription (temporarily halts access until payment is resolved).
+- Set this under Billing → Subscriptions → Manage Failed Payments in Stripe.
+
+###3️⃣ Invoice URLs for Users
+- Enable hosted invoice pages so users can access, view, and pay invoices directly via Stripe.
+- Ensure that invoice links are included in your customer communication (emails, UI, or support responses).
+- You can retrieve these URLs via the Stripe API (invoice.hosted_invoice_url).
+
+By correctly setting up these configurations, you ensure a more reliable billing experience for your users and minimize disruptions due to failed payments.
+
 ## 👤 Customers in Stripe
 
 Every user in our Django app is associated with a Stripe customer.
