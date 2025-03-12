@@ -25,14 +25,12 @@ To ensure smooth subscription management and payment handling, make sure the fol
 
 ### 1️⃣ Failed Payment Retries
 - Configure the number of days and attempts for retrying failed payments under Billing → Subscriptions → Retry Rules in your Stripe Dashboard.
-- Define whether to cancel, pause, or mark the subscription as unpaid after all retry attempts are exhausted.
+- Define to cancel the subscription as unpaid after all retry attempts are exhausted.
 
 ### 2️⃣ Subscription Status After Failed Payments
 - Decide how subscriptions should behave when all retry attempts fail:
-- Cancel the subscription (removes access).
-- Mark as unpaid (keeps the subscription but prevents new charges).
-- Pause the subscription (temporarily halts access until payment is resolved).
-- Set this under Billing → Subscriptions → Manage Failed Payments in Stripe.
+  - Cancel the subscription (removes access).
+  - Set this under Billing → Subscriptions → Manage Failed Payments in Stripe.
 
 ### 3️⃣ Invoice URLs for Users
 - Enable hosted invoice pages so users can access, view, and pay invoices directly via Stripe.
