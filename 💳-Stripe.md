@@ -95,3 +95,21 @@ Stripe sends webhook events when payments succeed, fail, or subscriptions are ca
 Set up the webhook URL in **Stripe Dashboard**:
 
 `https://yourdomain.com/api/stripe/webhook/`
+
+## Code
+
+### 🧾 `stripe.checkout.Session.create(...)` Parameter Reference
+
+
+<!--StartFragment-->
+Parameter | Description
+-- | --
+customer | The ID of the Stripe Customer object. Links the checkout session to a specific customer.
+payment_method_types | List of accepted payment methods (e.g., ["card"]). Uses your PaymentMethodChoices.values.
+line_items | Items being purchased. Here, it's a subscription price (price) and quantity of 1.
+mode | Type of Checkout: "subscription" is used for recurring billing.
+success_url | Redirect URL after successful payment. Usually leads to a confirmation or dashboard page.
+cancel_url | Redirect URL if the customer cancels the payment. Usually leads back to pricing or checkout page.
+automatic_tax | { "enabled": True } enables Stripe’s automatic tax calculation for sales tax, VAT, etc.
+customer_update | { "address": "auto" } automatically updates the customer’s saved address if modified at checkout.
+<!--EndFragment-->
