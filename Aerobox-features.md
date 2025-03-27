@@ -3,6 +3,7 @@
 This page documents the available basic features for the Dropbox-like app. Each feature includes a description and relevant metadata (if applicable).
 
 ## 📁 `cloud_storage`
+
 **Description:**
 
 Allows the user to upload and store files in the cloud.
@@ -23,3 +24,48 @@ file_types_allowed | List | Allowed file extensions for upload.
   "file_types_allowed": ["pdf", "jpg", "png", "docx"]
 }
 ```
+
+## 🔎 `file_preview`
+
+**Description:**
+
+Enables users to preview supported files directly in the browser without downloading them.
+
+**Metadata Keys:**
+
+Key | Type | Description
+-- | -- | --
+preview_file_types | List | Allowed file extensions for in-browser preview
+
+**Example:**
+```json
+{
+  "preview_file_types": ["pdf", "jpg", "png", "txt"]
+}
+```
+If no metadata is provided, default supported formats will be used.
+
+## 🔗 `file_sharing`
+
+**Description:**
+
+Allows users to generate shareable links to files that can be accessed by others.
+
+**Metadata Keys:**
+
+Key | Type | Description
+-- | -- | --
+default_share_duration_minutes | Integer | Duration (in minutes) the presigned link remains valid
+
+
+**Example:**
+```json
+{
+  "default_share_duration_minutes": 120
+}
+```
+The link will expire after this time. For more control (like setting custom durations or password protection), see Pro features.
+
+
+## 📂 `folder_creation`
+
