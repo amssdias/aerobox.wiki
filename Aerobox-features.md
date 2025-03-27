@@ -69,3 +69,35 @@ The link will expire after this time. For more control (like setting custom dura
 
 ## 📂 `folder_creation`
 
+**Description:**
+
+Enables users to create folders to organize their uploaded files.
+
+**Metadata Keys:**
+
+None required.
+
+## 📬 `basic_support`
+
+
+**Description:**
+
+Provides access to basic support via email for free-tier users.
+
+**Metadata Keys:**
+
+Key | Type | Description
+-- | -- | --
+support_email | String | Support contact email
+
+
+**Example:**
+```json
+{
+  "support_email": "support@example.com"
+}
+
+```
+The link will expire after this time. For more control (like setting custom durations or password protection), see Pro features.
+
+
