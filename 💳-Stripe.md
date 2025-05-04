@@ -10,6 +10,10 @@ To integrate Stripe, you need to create a Stripe account and retrieve your API k
 2. Navigate to Developers → API Keys.
 3. Copy the Secret Key and Webhook Secret (for handling Stripe events).
 
+#### Current API Version
+
+- 2025-04-30.basil
+
 ### 2️⃣ Store API Keys in Environment Variables
 Add the keys to your .env file:
 
