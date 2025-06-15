@@ -14,14 +14,14 @@ Key | Type | Description
 -- | -- | --
 max_storage_mb | Integer | Maximum total storage in megabytes.
 max_file_size_mb | Integer | Maximum size of a single uploaded file.
-file_types_allowed | List | Allowed file extensions for upload.
+blocked_file_types| List | Not allowed file extensions for upload.
 
 **Example**:
 ```json
 {
   "max_storage_mb": 2048,
   "max_file_size_mb": 200,
-  "file_types_allowed": ["pdf", "jpg", "png", "docx"]
+  "blocked_file_types": ["exe", "sh", "bat"]
 }
 ```
 
