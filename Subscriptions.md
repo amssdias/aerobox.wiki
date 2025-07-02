@@ -4,7 +4,8 @@ The subscription system uses a set of statuses to define the lifecycle of a user
 ## Status Definitions
 
 - `active`: The subscription is currently in use.
-- `inactive`: The subscription is queued for future use or paused temporarily, or **awaiting payment retries** after a failed charge.
+- `inactive`: The subscription is not currently in use but may be reactivated later. Typically used for free plans.
+- `past_due`: The latest payment attempt has failed, and the subscription is in a grace period while Stripe retries the charge. The user should be prompted to update their payment method.
 - `expired`: The subscription has naturally ended after reaching its `end_date`.
 - `canceled`: The subscription was terminated before its end_date, either by the user or due to a failed automatic renewal payment that was not recovered (stripe).
 
