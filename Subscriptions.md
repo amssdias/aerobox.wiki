@@ -46,3 +46,55 @@ The subscription system uses a set of statuses to define the lifecycle of a user
 - **Action:** The user still has a chance to update payment details before the subscription is fully canceled or marked as unpaid.
 - **Example:**
   - A user subscribes to a monthly plan starting on January 1. The renewal attempt on February 1 fails, triggering Stripe's retry process. The subscription enters inactive status while retries are ongoing.
+
+## Subscription Downgrade Flow
+
+This document explains how subscription downgrades are handled in the system and why the implementation was designed this way.
+
+### Endpoint: 
+`POST /subscriptions/{id}/change-plan/`
+
+Allows an authenticated user to downgrade their subscription to a lower plan.
+
+### Request
+```json
+{
+  "target_plan": 3
+}
+```
+
+target_plan: ID of the plan to downgrade to.
+
+### Responses
+
+- `200` OK → Subscription downgrade requested successfully.
+- `400` Bad Request → User is already on the lowest (free) plan.
+- `403` Forbidden → User’s current storage usage exceeds the new plan’s limit.
+- `500` Internal Server Error → Stripe modification failed.
+
+## Key Logic
+
+- Prevent invalid downgrades
+  - If already on free → cannot downgrade further.
+  - If storage usage > target plan limit → block until user reduces usage.
+- Stripe integration
+  - **Free plan** → use `cancel_at_period_end=True` (subscription ends gracefully).
+  - **Paid** → **Paid downgrade** →
+    - Update subscription with new price.
+    - Use `proration_behavior="create_prorations"` to ensure correct billing.
+    - Keep the `billing_cycle_anchor="unchanged"` so cycle doesn’t reset.
+    - Use `payment_behavior="allow_incomplete"` to avoid hard failures.
+- Error handling
+  - Failures in Stripe modification return 500 with a user-friendly message.
+  - All errors are logged with user ID, subscription ID, and target plan for debugging.
+
+## Webhooks
+
+```
+customer.subscription.updated
+```
+
+- Added specifically to confirm subscription changes after Stripe applies them.
+- Ensures backend is always in sync with Stripe state.
+- Triggered after successful downgrade (including end-of-cycle changes).
+
