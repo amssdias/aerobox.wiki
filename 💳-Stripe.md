@@ -89,6 +89,7 @@ Stripe sends webhook events when payments succeed, fail, or subscriptions are ca
 - `invoice.paid` → Confirms a successful payment (WIP)
 - `invoice.payment_failed` → A scheduled renewal payment attempt failed.
 - `customer.subscription.create` → Create user’s subscription
+- `customer.subscription.updated` → Update user’s subscription (downgrade)
 - `customer.subscription.deleted` → Cancels a user’s subscription
 
 
