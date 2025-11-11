@@ -16,9 +16,10 @@ AWS_STORAGE_BUCKET_NAME=<your-bucket-name>
 AWS_S3_REGION_NAME=<your-region-name>
 ```
 
-## 2. Generating a Presigned URL in Postman
+## 2. Generating a Presigned POST URL in Postman
 
-To obtain a presigned URL for uploading a file:
+This method uses HTML-style form uploads (POST) instead of `PUT`.
+It’s more secure and flexible, allowing you to enforce file size, content type, and metadata rules directly in S3.
 
 #### 1. Authentication:
 
@@ -32,39 +33,80 @@ To obtain a presigned URL for uploading a file:
 - Body: In Postman, select the Body tab, set the type to raw, and choose JSON. The body should look like this:
 ```json
 {
-    "file_name": "yourfile.extension"
+    "file_name": "test100-1.png",
+    "folder": null,
+    "size": 151,
+    "content_type": "image/png"
 }
 
 ```
+- The backend will verify the user’s available storage space and then generate a presigned POST with constraints such as file size, MIME type, and metadata.
 
 #### 3. Response:
 
-- The response will include a presigned URL, similar to the following:
+- The backend returns a JSON payload like this:
 ```json
 {
-    "url": "https://your-bucket-name.s3.amazonaws.com/yourfile.extension"
+    "presigned-url": {
+        "url": "https://aerobox-app.s3.amazonaws.com/",
+        "fields": {
+            "x-amz-meta-user-id": "<user-id>",
+            "Content-Type": "image/png",
+            "key": "<key-to-upload>",
+            "AWSAccessKeyId": "<access-key-id>",
+            "policy": "<policy>",
+            "signature": "<unique-signature>"
+        }
+    },
+    "id": "<file-id>",
+    "file_name": "<file-name>",
+    "size": "<file-size>",
+    "content_type": "<content-type>",
+    "path": "<file-path>",
+    "created_at": "<file-created-date-time>",
+    "deleted_at": null
 }
-
 ```
 
-## 3. Uploading a File Using the Presigned URL
+## 3. Uploading a File Directly to S3
 
-After obtaining the presigned URL, you can upload the file:
+Once you have the presigned POST response, you’ll upload the file directly to S3 — not through your backend.
 
-#### 1. Make a PUT Request:
+#### 1. Create the POST request in Postman:
 
-- **URL:** Use the URL provided in the response of the previous request.
-- **Method:** `PUT`.
+- **URL:** [Use the URL provided in the response of the previous request.](https://your-bucket-name.s3.amazonaws.com/)
+- **Method:** `POST`.
+- **Body:** Choose **form-data**.
 
-#### 2. Headers:
+Then add the fields exactly as returned in the response:
 
-- If the presigned URL includes specific headers (e.g., Content-Type), include them in your request.
+KEY | VALUE | TYPE
+-- | -- | --
+key | users/42/28b7a839-6dc9-4f27-a2a1-ff1d68ed87e7 | Text
+x-amz-meta-user-id | 42 | Text
+policy | eyJleHBpcmF0aW9uIjoiMjAyNS0xMS0xMFQxNTowMDozMVoiLC... | Text
+signature | 4b6a6c4d99c8a... | Text
+Content-Type | image/jpeg | Text
+file | (select your file) | File ✅
 
-#### 3. Body:
+> ⚠️ **Order matters:**
+The **file** field must be the last one, and the **key** field must come before it.
+All fields above must match exactly what the backend returned.
 
-- Select the Body tab in Postman, choose binary, and upload the file you wish to upload.
+#### 2. Send the request:
 
-#### 4. Response:
+If everything is correct, S3 will return:
+- **204 No Content** (empty response) — success ✅
+- or **201 Created** (small XML response) if you used "success_action_status": "201"
+
+Your file is now uploaded directly to your bucket.
+
+
+#### 4. Finalizing the Upload (Backend Verification):
+
+After uploading, your frontend should notify your backend (e.g., `PATCH /cloud/finalize_upload/`) with the file key.
+
+The backend will then:
 
 - A successful upload will return a status code 200 OK or 204 No Content.
 
