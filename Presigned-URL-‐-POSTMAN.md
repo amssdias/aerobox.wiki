@@ -93,7 +93,7 @@ file | (select your file) | File ✅
 The **file** field must be the last one, and the **key** field must come before it.
 All fields above must match exactly what the backend returned.
 
-#### 2. Send the request:
+#### 2. Send the request
 
 If everything is correct, S3 will return:
 - **204 No Content** (empty response) — success ✅
@@ -102,15 +102,35 @@ If everything is correct, S3 will return:
 Your file is now uploaded directly to your bucket.
 
 
-#### 4. Finalizing the Upload (Backend Verification):
+### 4. Finalizing the Upload (Backend Verification)
 
 After uploading, your frontend should notify your backend (e.g., `PATCH /cloud/finalize_upload/`) with the file key.
 
 The backend will then:
+1. Call `HeadObject` on S3.
+2. Verify the `x-amz-meta-user-id` matches the current user.
+3. Retrieve and store file info (`ContentLength`, `ContentType`, etc.) in your database.
+4. Update the user’s storage usage.
 
-- A successful upload will return a status code 200 OK or 204 No Content.
 
-### Notes
-- **Authentication:** Ensure you are logged in to generate the presigned URL.
-- **Expiration:** The presigned URL will expire after a set period (default is 1 hour). Make sure to upload the file before the URL expires.
-- **File Name:** The file name specified in the presigned URL request must match the file being uploaded.
+### 5. Understanding “Fields” vs. “Conditions”
+
+Concept | Description | Checked by
+-- | -- | --
+Fields | Key/value pairs your frontend must include in the POST form. They’re like hidden <input> fields in an HTML form. | The client (frontend) must send them exactly as-is.
+Conditions | Rules embedded inside the policy that S3 verifies before accepting the upload. | Enforced by S3 — cannot be bypassed.
+
+💡 Anything you want S3 to enforce (like `Content-Type`, size limit, or metadata) should appear in both Fields and Conditions:
+- **Fields** ensure the frontend includes them.
+- **Conditions** ensure S3 rejects if they’re modified.
+
+### 6. Notes & Best Practices
+
+- **Always use HTTPS** for uploads (`https://your-bucket.s3.amazonaws.com`).
+- **Don’t include ACLs** if your bucket has Object Ownership: Bucket owner enforced.
+- **Never expose your secret access key** — only the presigned fields go to the frontend.
+- **Short expiry:** keep `ExpiresIn` around 300 seconds (5 min).
+- **Metadata:** must start with `x-amz-meta-` to be saved.
+- **CORS:** your S3 bucket must allow `POST` for your frontend origin.
+- **Size validation:** enforced by `["content-length-range", min, max]` in Conditions.
+- **Filename mismatch:** S3 doesn’t care about filename — it uses your key.
