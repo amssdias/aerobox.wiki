@@ -49,7 +49,9 @@ If no metadata is provided, default supported formats will be used.
 
 **Description:**
 
-Allows users to generate shareable links to files that can be accessed by others.
+Allows users to generate shareable links to files that can be accessed by others. 
+Users can share files or folders through secure public links, with capabilities determined by their subscription plan.
+All shared content is tracked through the `ShareLink` model, which manages link tokens, expiration policies, password protection, and the list of included files or folders.
 
 **Metadata Keys:**
 
