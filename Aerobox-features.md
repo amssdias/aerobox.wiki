@@ -65,7 +65,12 @@ Key | Type | Description
 **Example:**
 ```json
 {
-  "default_share_duration_minutes": 120
+    "allow_folder_sharing": true,
+    "allow_password": true,
+    "allow_choose_expiration": true,
+    "max_expiration_minutes": 1440,
+    "max_active_links": 50,
+    "allow_custom_message": true
 }
 ```
 The link will expire after this time. For more control (like setting custom durations or password protection), see Pro features.
