@@ -75,7 +75,6 @@ Key | Type | Description
     "allow_custom_message": true
 }
 ```
-The link will expire after this time. For more control (like setting custom durations or password protection), see Pro features.
 
 
 ## 📂 `folder_creation`
