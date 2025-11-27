@@ -55,8 +55,12 @@ Allows users to generate shareable links to files that can be accessed by others
 
 Key | Type | Description
 -- | -- | --
-default_share_duration_minutes | Integer | Duration (in minutes) the presigned link remains valid
-
+`allow_folder_sharing` | Bool | If true, user can create share links for folders (not just single files).
+`allow_password` | Bool | If true, user is allowed to create password-protected links. Password itself is stored per share link, this flag only controls availability.
+`allow_choose_expiration` | Bool | If true, user can choose the expiration date of the share link. If false, app uses a default (e.g. `max_expiration_days`) without user control.
+`max_expiration_minutes` | Int | Maximum number of minutes a link is allowed to stay active from creation.
+`max_active_links` | Int | Maximum number of active share links a user can have at the same time.
+`allow_custom_message` | Bool | If true, user can add a small message/description to the share page (e.g. “Here are the files from our meeting”).
 
 **Example:**
 ```json
