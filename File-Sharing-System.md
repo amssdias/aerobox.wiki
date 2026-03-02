@@ -1,6 +1,6 @@
 # Aerobox – File Sharing System
 
-## 1. Overview
+## Overview
 
 The File Sharing System allows users to securely share files and folders
 with external users via public URLs.
@@ -12,12 +12,12 @@ The feature supports:
 - Subscription-based restrictions
 
 All sharing rules are enforced server-side.
+
 ShareLink behavior depends on the user’s plan configuration.
 
 See: [Plans & Feature System](https://github.com/amssdias/aerobox/wiki/Aerobox-features#-file_sharing)
 
-
-## 2. ShareLink Model Overview
+## ShareLink Model Overview
 
 A ShareLink is a container that references:
 
@@ -35,7 +35,7 @@ Each ShareLink contains:
 Access is validated on every request.
 
 
-## 3. Plan-Based Restrictions
+## Plan-Based Restrictions
 
 Share link behavior depends on the user’s subscription plan.
 
@@ -52,7 +52,7 @@ These restrictions are enforced at the service layer.
 If validation fails, link creation is rejected.
 
 
-## 4. Share Link States
+## Share Link States
 
 A ShareLink may be:
 
@@ -67,7 +67,7 @@ Revoked or expired links return:
 Expiration is validated dynamically on access.
 
 
-## 5. Public Access Flow
+## Public Access Flow
 
 ### Step 1 – Access URL
 
@@ -106,7 +106,7 @@ Token is:
 - Stateless (if using JWT or similar)
 
 
-## 6. Folder Scope Validation
+## Folder Scope Validation
 
 Access is restricted to the scope defined in the ShareLink.
 
@@ -119,7 +119,7 @@ Rules:
 To prevent path traversal and unauthorized browsing, every folder navigation request resolves the folder’s root and verifies that the root is explicitly included in the ShareLink.
 
 
-## 7. Navigation Endpoint
+## Navigation Endpoint
 
 ```http
 GET /api/cloud/share/{share_link_token}/folders/{folder_id}/
@@ -138,7 +138,7 @@ Returns:
 - Files
 
 
-## 8. Security Design
+## Security Design
 
 Security mechanisms include:
 
@@ -152,7 +152,7 @@ Security mechanisms include:
 ShareLink is the only public access mechanism.
 
 
-## 9. Error Handling
+## Error Handling
 
 Status | Reason
 -- | --
@@ -161,7 +161,7 @@ Status | Reason
 410 | ShareLink revoked or expired
 
 
-## 10. Design Decisions
+## Design Decisions
 
 - ShareLink acts as an access boundary.
 - Root folder sharing simplifies scope validation.
@@ -170,7 +170,7 @@ Status | Reason
 - Plan-based validation ensures SaaS monetization control.
 
 
-## 11. Future Improvements
+## Future Improvements
 
 - Download limits per ShareLink
 - View tracking / analytics
