@@ -1,15 +1,15 @@
 # Aerobox – Database Design
 
-## 1. Overview
+## Overview
 
 Aerobox uses PostgreSQL as its primary database.
 The database is designed around user ownership, file hierarchy,
 and subscription-based feature control.
 
 
-## 2. Core Entities
+## Core Entities
 
-### 2.1 User
+### User
 - Extends Django AbstractUser
 - One-to-many relationship with:
   - Files
@@ -19,7 +19,7 @@ and subscription-based feature control.
   - Payments
 
 
-### 2.2 CloudFile
+### CloudFile
 
 Purpose:
 Stores metadata of uploaded files.
@@ -42,7 +42,7 @@ Design Decisions:
 - Soft delete strategy prevents accidental data loss.
 
 
-### 2.3 Folder
+### Folder
 
 Purpose:
 Hierarchical structure for file organization.
@@ -56,7 +56,7 @@ Design Decisions:
 - Bulk update strategy when renaming folders.
 
 
-### 2.4 ShareLink
+### ShareLink
 
 Purpose:
 Public access container for files or folders.
