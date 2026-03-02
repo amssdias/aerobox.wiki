@@ -15,7 +15,12 @@ This wiki serves as a guide on how to securely generate, manage, and retrieve AW
 3. For Access type, select Programmatic access to generate an Access Key ID and Secret Access Key.
 4. Click Next.
 
-### Step 3: Attach S3 Permissions
+### Step 3: Attach S3 Permissions (Recommended)
+
+Avoid using `AmazonS3FullAccess` in production.
+
+Instead, create a **least-privilege** policy that only allows the actions Aerobox needs
+and only for the target bucket (and optionally a restricted prefix such as `users/*`).
 
 There are two ways to grant S3 access: using an existing policy or creating a custom one.
 
