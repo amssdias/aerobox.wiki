@@ -66,10 +66,22 @@ Revoked or expired links return:
 
 Expiration is validated dynamically on access.
 
+### Revocation & Re-activation
+
+- The owner can manually revoke a ShareLink (`revoked_at` is set).
+- A revoked ShareLink returns **410 Gone** for public access.
+- The owner may re-activate the ShareLink by clearing `revoked_at`.
+
+## Expiration Rules
+
+- If the plan allows choosing expiration (`allow_choose_expiration = true`), the user may set `expires_at`,
+  limited by `max_expiration_minutes`.
+- If the plan does not allow choosing expiration, the system applies a default expiration
+  defined in settings (`DEFAULT_SHARELINK_EXPIRATION_MINUTES`, currently 24 hours).
+- Expired ShareLinks return **410 Gone**.
+
 
 ## Public Access Flow
-
-### Step 1 – Access URL
 
 User opens:
 
@@ -86,27 +98,26 @@ The backend validates:
 If password is not required → access granted.
 
 
-### Step 2 – Password Validation (if required)
+## Access Token (Password Gate)
 
-When a password-protected ShareLink is accessed:
+If a ShareLink is password-protected:
 
-1. The user submits the password.
+1. The user submits the password to the backend.
 2. The backend validates the hashed password.
-3. If valid, the backend generates a random access token.
-4. The token is stored in the database with:
-   - Associated ShareLink
-   - Expiration timestamp
-
-The token must be included in subsequent requests:
+3. If the password is valid, the backend generates and returns **access token**.
+4. The client must include the token in subsequent requests:
 
 ```http
 X-ShareLink-Access: <access_token>
 ```
 
-On every request:
-- The backend verifies the token exists
-- The token belongs to the ShareLink
-- The token is not expired
+### Token Implementation
+
+The access token is a signed value derived from the ShareLink identifier (using Django's signing mechanism). The backend validates the token signature on each request.
+
+Notes:
+- The access token is only issued after successful password validation.
+- The token is scoped to a single ShareLink.
 
 
 ### Token Lifecycle
@@ -168,6 +179,13 @@ Security mechanisms include:
 
 ShareLink is the only public access mechanism.
 
+## Token Generation
+
+ShareLink public tokens are generated using Python’s `secrets` module:
+
+- `secrets.token_urlsafe(16)`
+
+This produces a URL-safe, cryptographically secure random token, designed to be resistant to guessing attacks.
 
 ## Error Handling
 
