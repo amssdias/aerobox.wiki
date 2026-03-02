@@ -1,6 +1,6 @@
 # Aerobox – Cloud Storage System
 
-## 1. Purpose
+## Overview
 
 The Cloud Storage System is responsible for securely storing user files,
 enforcing plan-based storage limits, and ensuring scalable and performant uploads.
@@ -9,9 +9,9 @@ Files are stored in AWS S3 using a direct-to-S3 upload strategy
 with presigned URLs to optimize performance and security.
 
 
-## 2. Storage Strategy
+## Storage Strategy
 
-### 2.1 AWS S3 as Object Storage
+### AWS S3 as Object Storage
 
 Aerobox uses AWS S3 as the primary object storage system.
 
@@ -22,7 +22,7 @@ Design goals:
 - Secure access control
 
 
-### 2.2 Presigned URL Upload Flow
+### Presigned URL Upload Flow
 
 To reduce backend load and improve scalability,
 file uploads are performed directly from the client to S3.
@@ -61,9 +61,9 @@ The backend validates the upload by calling `head_object` and verifying:
 - The uploaded size matches the expected size
 
 
-## 3. AWS Security Model
+## AWS Security Model
 
-### 3.1 Restricted IAM User
+### Restricted IAM User
 
 Aerobox uses a dedicated AWS IAM user with restricted permissions.
 
@@ -79,7 +79,7 @@ The IAM user does NOT have:
 This follows the principle of least privilege.
 
 
-### 3.2 Object Naming Strategy
+### Object Naming Strategy
 
 Files uploaded to S3 use hashed object names.
 
@@ -102,7 +102,7 @@ S3 bucket and IAM configuration details are documented separately.
 See: [AWS S3 Configuration](https://github.com/amssdias/aerobox/wiki/AWS-S3)
 
 
-## 4. S3 Bucket Structure
+## S3 Bucket Structure
 
 Objects are stored using a structured key pattern to ensure:
 
@@ -119,7 +119,7 @@ bucket/users/<user_id>/<hashed_object_key>
 This guarantees user-level isolation at the object path level.
 
 
-## 5. Data Ownership & Access Validation
+## Data Ownership & Access Validation
 
 All file operations enforce strict ownership validation.
 
@@ -131,7 +131,7 @@ Rules:
 Access control is enforced at the API layer before any S3 operation.
 
 
-## 6. Soft Delete Strategy
+## Soft Delete Strategy
 
 Files are not immediately removed from S3 upon deletion.
 
@@ -148,7 +148,7 @@ Reasons:
 - Improve user experience
 
 
-## 7. Permanent Deletion Policy
+## Permanent Deletion Policy
 
 A Celery Beat scheduled task runs daily.
 
@@ -164,7 +164,7 @@ This ensures:
 - Automated lifecycle management
 
 
-## 8. Storage Limits & Plan Enforcement
+## Storage Limits & Plan Enforcement
 
 Storage limits are defined per plan.
 
@@ -182,7 +182,7 @@ Soft-deleted files still count toward storage limits
 until permanently deleted.
 
 
-## 9. Design Decisions
+## Design Decisions
 
 - Direct-to-S3 uploads for scalability.
 - Soft delete for safety and UX.
@@ -192,7 +192,7 @@ until permanently deleted.
 - No S3 rename operations for performance reasons.
 
 
-## 10. Future Improvements
+## Future Improvements
 
 Potential enhancements:
 
