@@ -88,22 +88,25 @@ If password is not required → access granted.
 
 ### Step 2 – Password Validation (if required)
 
-If the link has a password:
+When a password-protected ShareLink is accessed:
 
-- Frontend sends password to backend.
-- Backend validates hashed password.
-- If valid, backend issues a time-limited access token.
+1. The user submits the password.
+2. The backend validates the hashed password.
+3. If valid, the backend generates a random access token.
+4. The token is stored in the database with:
+   - Associated ShareLink
+   - Expiration timestamp
 
-Access token must be sent on all subsequent requests:
+The token must be included in subsequent requests:
 
 ```http
 X-ShareLink-Access: <access_token>
 ```
 
-Token is:
-- Scoped to one ShareLink
-- Time-limited
-- Stateless (if using JWT or similar)
+On every request:
+- The backend verifies the token exists
+- The token belongs to the ShareLink
+- The token is not expired
 
 
 ## Folder Scope Validation
