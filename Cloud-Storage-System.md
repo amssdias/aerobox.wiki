@@ -37,7 +37,10 @@ Flow:
 3. Backend creates a `CloudFile` record with status `PENDING`.
 4. Backend generates a presigned URL.
 5. Client uploads file directly to S3.
-6. Backend updates file status to `SUCCESS`.
+6. Client uploads file directly to S3.
+7. Client calls a confirmation endpoint.
+8. Backend verifies the object exists in S3.
+9. File status transitions to SUCCESS.
 
 Benefits:
 - Backend does not handle large file payloads.
