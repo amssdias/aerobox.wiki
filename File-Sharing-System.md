@@ -12,6 +12,9 @@ The feature supports:
 - Subscription-based restrictions
 
 All sharing rules are enforced server-side.
+ShareLink behavior depends on the user’s plan configuration.
+
+See: [Plans & Feature System](https://github.com/amssdias/aerobox/wiki/Aerobox-features#-file_sharing)
 
 
 ## 2. ShareLink Model Overview
@@ -112,9 +115,8 @@ Rules:
 - Only root folders included in the ShareLink are accessible.
 - Nested folders are accessible only if they belong to a shared root.
 - Files outside the shared scope are inaccessible.
-- Ownership rules are bypassed only via valid ShareLink access.
 
-This prevents horizontal privilege escalation.
+To prevent path traversal and unauthorized browsing, every folder navigation request resolves the folder’s root and verifies that the root is explicitly included in the ShareLink.
 
 
 ## 7. Navigation Endpoint
