@@ -185,6 +185,21 @@ Security mechanisms include:
 
 ShareLink is the only public access mechanism.
 
+
+## Access Token Validation
+
+For password-protected ShareLinks, every request must include `X-ShareLink-Access`.
+
+The backend validates:
+
+1. The token is present
+2. The token signature is valid
+3. The token is not expired (`max_age`)
+4. The token is scoped to the requested ShareLink (token payload must match the ShareLink id)
+
+If any check fails, access is denied.
+
+
 ## Token Generation
 
 ShareLink public tokens are generated using Python’s `secrets` module:
