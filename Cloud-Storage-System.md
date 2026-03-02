@@ -47,6 +47,19 @@ Benefits:
 - Reduced memory and bandwidth usage.
 - Improved horizontal scalability.
 
+### Presigned POST Uploads
+
+Aerobox uses **presigned POST policies** for direct browser uploads to S3.
+
+Benefits over presigned PUT:
+- Allows enforcing policy conditions (e.g., max file size, content-type constraints)
+- Works well with multipart/form-data uploads from browsers
+
+After the client uploads to S3, it calls a confirmation endpoint.
+The backend validates the upload by calling `head_object` and verifying:
+- The object exists
+- The uploaded size matches the expected size
+
 
 ## 3. AWS Security Model
 
