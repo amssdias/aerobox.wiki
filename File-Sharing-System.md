@@ -6,9 +6,10 @@ The File Sharing System allows users to securely share files and folders
 with external users via public URLs.
 
 The feature supports:
+
 - Password protection
 - Expiration control
-- Revocation
+- Manual revocation
 - Subscription-based restrictions
 
 All sharing rules are enforced server-side.
@@ -17,7 +18,16 @@ ShareLink behavior depends on the user’s plan configuration.
 
 See: [Plans & Feature System](https://github.com/amssdias/aerobox/wiki/Aerobox-features#-file_sharing)
 
-## ShareLink Model Overview
+
+
+## Terminology
+
+- **ShareLink token**: Public token in the URL identifying the ShareLink.
+- **Access token**: Short-lived signed token required only for password-protected links.
+
+
+
+## ShareLink Model
 
 A ShareLink is a container that references:
 
@@ -29,10 +39,11 @@ Each ShareLink contains:
 - Unique public token
 - Owner
 - Optional password (hashed)
-- Optional expiration date
-- Revocation timestamp
+- Optional expiration date (`expires_at`)
+- Revocation timestamp (`revoked_at`)
 
 Access is validated on every request.
+
 
 
 ## Plan-Based Restrictions
@@ -52,92 +63,80 @@ These restrictions are enforced at the service layer.
 If validation fails, link creation is rejected.
 
 
-## Share Link States
+
+## ShareLink States
 
 A ShareLink may be:
 
-- Active
-- Revoked (manually disabled)
-- Expired (automatic)
+- **Active**
+- **Revoked** (manually disabled)
+- **Expired** (automatic)
 
-Revoked or expired links return:
-
-- 410 Gone
-
-Expiration is validated dynamically on access.
+Revoked or expired links return **410 Gone**.
 
 ### Revocation & Re-activation
 
-- The owner can manually revoke a ShareLink (`revoked_at` is set).
+- The owner can revoke a ShareLink by setting `revoked_at`.
 - A revoked ShareLink returns **410 Gone** for public access.
 - The owner may re-activate the ShareLink by clearing `revoked_at`.
 
+
+
 ## Expiration Rules
 
-- If the plan allows choosing expiration (`allow_choose_expiration = true`), the user may set `expires_at`,
-  limited by `max_expiration_minutes`.
-- If the plan does not allow choosing expiration, the system applies a default expiration
-  defined in settings (`DEFAULT_SHARELINK_EXPIRATION_MINUTES`, currently 24 hours).
+- If the plan allows choosing expiration (`allow_choose_expiration = true`), the user may set `expires_at`, limited by `max_expiration_minutes`.
+- If the plan does not allow choosing expiration, the system applies a default expiration defined in settings (`DEFAULT_SHARELINK_EXPIRATION_MINUTES`, currently 24 hours).
+- Expiration is enforced dynamically on access.
 - Expired ShareLinks return **410 Gone**.
+
 
 
 ## Public Access Flow
 
 User opens:
-
-```
+```http
 /share/<share_link_token>
 ```
 
 The backend validates:
 
-- Token exists
+- ShareLink exists
 - Not revoked
 - Not expired
 
-If password is not required → access granted.
+If password is not required → content is accessible immediately.
 
 
-## Access Token (Password Gate)
+
+## Password-Protected Flow
 
 If a ShareLink is password-protected:
 
-1. The user submits the password to the backend.
+1. The user submits the password.
 2. The backend validates the hashed password.
-3. If the password is valid, the backend generates and returns **access token**.
+3. If valid, the backend issues a short-lived **access token**.
 4. The client must include the token in subsequent requests:
 
 ```http
 X-ShareLink-Access: <access_token>
 ```
 
-### Token Implementation
 
-Aerobox uses Django's `TimestampSigner` to generate and validate access tokens.
+## Access Token Implementation
+
+Aerobox uses Django’s `TimestampSigner` to generate and validate access tokens.
 
 - Tokens are signed and include a timestamp.
 - On each request, the backend verifies:
   - Signature validity
-  - Token is not older than `max_age`
+  - Token is not older than max_age
+  - Token payload matches the requested ShareLink
 
-The backend returns the token `max_age` to the client so the frontend can discard the token locally after expiration (UX optimization).
+The backend returns the token max_age to the client so the frontend can discard it locally after expiration (UX optimization).
 
 **Security note:**
-- Token expiration is enforced server-side via `max_age` validation; frontend cleanup is not relied upon for security.
+Token expiration is enforced server-side via `max_age`. Frontend cleanup is not relied upon for security.
 
-
-## Token Lifecycle
-
-Share link tokens are validated dynamically on each request.
-
-- Tokens remain stored in the database after expiration.
-- Expiration is enforced by checking `expires_at` during validation.
-- Expired tokens are treated as invalid but are not immediately deleted.
-
-This simplifies token management and avoids unnecessary background cleanup tasks.
-
-Future improvement:
-Expired tokens may be periodically removed by a background cleanup job.
 
 
 ## Folder Scope Validation
@@ -145,12 +144,12 @@ Expired tokens may be periodically removed by a background cleanup job.
 Access is restricted to the scope defined in the ShareLink.
 
 Rules:
-
-- Only root folders included in the ShareLink are accessible.
+- Only root folders explicitly included in the ShareLink are accessible.
 - Nested folders are accessible only if they belong to a shared root.
 - Files outside the shared scope are inaccessible.
 
-To prevent path traversal and unauthorized browsing, every folder navigation request resolves the folder’s root and verifies that the root is explicitly included in the ShareLink.
+To prevent unauthorized folder traversal, each navigation request resolves the folder’s root and verifies that the root folder is explicitly shared.
+
 
 
 ## Navigation Endpoint
@@ -160,69 +159,57 @@ GET /api/cloud/share/{share_link_token}/folders/{folder_id}/
 ```
 
 Validates:
-
 - ShareLink exists
 - Folder belongs to a shared root
 - Access token (if required) is valid
 
 Returns:
-
 - Folder metadata
 - Subfolders
 - Files
 
 
-## Security Design
 
-Security mechanisms include:
+## Security Model
 
-- Hashed password storage
-- Expiration enforcement
-- Revocation enforcement
-- Time-limited access tokens
-- Scope validation per request
-- No direct file access without ShareLink validation
+The File Sharing System protects against:
+- Unauthorized folder traversal
+- Access outside shared scope
+- Password reuse exposure (passwords are hashed)
+- Expired or revoked link access
+- Access token tampering (signature validation)
 
-ShareLink is the only public access mechanism.
+ShareLink is the only public access mechanism for private files.
 
-
-## Access Token Validation
-
-For password-protected ShareLinks, every request must include `X-ShareLink-Access`.
-
-The backend validates:
-
-1. The token is present
-2. The token signature is valid
-3. The token is not expired (`max_age`)
-4. The token is scoped to the requested ShareLink (token payload must match the ShareLink id)
-
-If any check fails, access is denied.
 
 
 ## Token Generation
 
-ShareLink public tokens are generated using Python’s `secrets` module:
+ShareLink public tokens are generated using Python’s secrets module:
 
-- `secrets.token_urlsafe(16)`
+```python
+secrets.token_urlsafe(16)
+```
 
-This produces a URL-safe, cryptographically secure random token, designed to be resistant to guessing attacks.
+This produces a URL-safe, cryptographically secure random token designed to resist guessing and enumeration attacks.
+
+
 
 ## Error Handling
 
-Status | Reason
 -- | --
 401 | Password required / invalid / expired access token
 404 | ShareLink not found or folder outside shared scope
 410 | ShareLink revoked or expired
 
 
+
 ## Design Decisions
 
 - ShareLink acts as an access boundary.
 - Root folder sharing simplifies scope validation.
-- Passwords are hashed using Django's password hasher.
-- Access tokens reduce repeated password submission.
+- Passwords are stored using Django’s password hasher.
+- Signed access tokens provide stateless, time-limited password sessions.
 - Plan-based validation ensures SaaS monetization control.
 
 
