@@ -22,7 +22,7 @@ There are two ways to grant S3 access: using an existing policy or creating a cu
 #### Option 1: Attach an Existing Policy
 
 1. In the permissions step, select Attach existing policies directly.
-2. Search for and select the AmazonS3FullAccess policy (or a more restrictive policy, depending on your needs).
+2. Search for and select the custom minimal policy.
 
 #### Option 2: Create a Custom Policy (Optional)
 
@@ -56,6 +56,27 @@ Replace `your-bucket-name` with your actual S3 bucket name.
 2. On the final page, download or copy the **Access Key ID** and **Secret Access Key**.
 
 **Important:** These credentials are displayed only once. Save them in a secure location like a password manager.
+
+
+## S3 CORS Configuration
+
+Because uploads are performed directly from the browser using presigned URLs,
+the S3 bucket must allow CORS.
+
+Example configuration:
+
+```json
+[
+  {
+    "AllowedHeaders": ["*"],
+    "AllowedMethods": ["PUT", "GET"],
+    "AllowedOrigins": ["https://your-frontend-domain.com"],
+    "ExposeHeaders": ["ETag"]
+  }
+]
+```
+
+Without proper CORS configuration, browser uploads will fail.
 
 ## Configure and Use AWS Credentials
 
