@@ -120,9 +120,9 @@ Notes:
 - The token is scoped to a single ShareLink.
 
 
-### Token Lifecycle
+## Token Lifecycle
 
-Access tokens are validated dynamically on each request.
+Share link tokens are validated dynamically on each request.
 
 - Tokens remain stored in the database after expiration.
 - Expiration is enforced by checking `expires_at` during validation.
