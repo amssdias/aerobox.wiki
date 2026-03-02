@@ -74,7 +74,7 @@ Example configuration:
 [
   {
     "AllowedHeaders": ["*"],
-    "AllowedMethods": ["PUT", "GET"],
+    "AllowedMethods": ["POST", "GET"],
     "AllowedOrigins": ["https://your-frontend-domain.com"],
     "ExposeHeaders": ["ETag"]
   }
