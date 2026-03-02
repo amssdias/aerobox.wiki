@@ -109,6 +109,20 @@ On every request:
 - The token is not expired
 
 
+### Token Lifecycle
+
+Access tokens are validated dynamically on each request.
+
+- Tokens remain stored in the database after expiration.
+- Expiration is enforced by checking `expires_at` during validation.
+- Expired tokens are treated as invalid but are not immediately deleted.
+
+This simplifies token management and avoids unnecessary background cleanup tasks.
+
+Future improvement:
+Expired tokens may be periodically removed by a background cleanup job.
+
+
 ## Folder Scope Validation
 
 Access is restricted to the scope defined in the ShareLink.
