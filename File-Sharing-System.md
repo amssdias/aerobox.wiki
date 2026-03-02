@@ -113,11 +113,17 @@ X-ShareLink-Access: <access_token>
 
 ### Token Implementation
 
-The access token is a signed value derived from the ShareLink identifier (using Django's signing mechanism). The backend validates the token signature on each request.
+Aerobox uses Django's `TimestampSigner` to generate and validate access tokens.
 
-Notes:
-- The access token is only issued after successful password validation.
-- The token is scoped to a single ShareLink.
+- Tokens are signed and include a timestamp.
+- On each request, the backend verifies:
+  - Signature validity
+  - Token is not older than `max_age`
+
+The backend returns the token `max_age` to the client so the frontend can discard the token locally after expiration (UX optimization).
+
+**Security note:**
+- Token expiration is enforced server-side via `max_age` validation; frontend cleanup is not relied upon for security.
 
 
 ## Token Lifecycle
