@@ -197,10 +197,11 @@ This produces a URL-safe, cryptographically secure random token designed to resi
 
 ## Error Handling
 
--- | --
-401 | Password required / invalid / expired access token
-404 | ShareLink not found or folder outside shared scope
-410 | ShareLink revoked or expired
+| Status | Reason |
+|--------|--------|
+| 401 | Password required, invalid password, expired access token, or invalid access token |
+| 404 | ShareLink not found or requested folder is outside the shared scope |
+| 410 | ShareLink revoked or expired |
 
 
 
