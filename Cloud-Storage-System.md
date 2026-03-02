@@ -82,11 +82,11 @@ Renaming a file:
 - Does NOT modify the S3 object key
 - Prevents expensive object rename operations in S3
 
-### AWS Configuration
+### Infrastructure Configuration
 
-The S3 bucket and IAM user configuration are documented separately.
+S3 bucket and IAM configuration details are documented separately.
 
-See: [AWS Infrastructure Setup](https://github.com/amssdias/aerobox/wiki/AWS-S3)
+See: [AWS S3 Configuration](https://github.com/amssdias/aerobox/wiki/AWS-S3)
 
 
 ## 4. S3 Bucket Structure
