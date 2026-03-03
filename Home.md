@@ -60,6 +60,6 @@ If you're new to Aerobox, start here:
 2. [[Aerobox Features]]
 3. [[Plans & Feature System]]
 4. [[File Sharing System]]
-5. [[Cloud Storage Architecture]]
+5. [[Architecture Overview]]
 6. [[Background Tasks (Celery)]]
 
