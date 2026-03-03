@@ -2,6 +2,31 @@
 
 This page documents the available basic features for the Dropbox-like app. Each feature includes a description and relevant metadata (if applicable).
 
+
+
+## 🧠 Feature System Architecture
+
+Aerobox uses a metadata-driven feature system.
+
+Each feature:
+
+- Is identified by a unique `code`
+- Can contain optional `metadata`
+- Can be enabled/disabled per subscription plan
+- Can be overridden at plan level
+
+
+
+## 🔗 Feature Dependencies
+
+Some features depend on others:
+
+- `file_preview` requires `cloud_storage`
+- `file_sharing` requires `cloud_storage`
+- `basic_support` is independent
+
+
+
 ## 📁 `cloud_storage`
 
 **Description:**
@@ -25,6 +50,8 @@ blocked_file_types| List | Not allowed file extensions for upload.
 }
 ```
 
+
+
 ## 🔎 `file_preview`
 
 **Description:**
@@ -44,6 +71,8 @@ preview_file_types | List | Allowed file extensions for in-browser preview
 }
 ```
 If no metadata is provided, default supported formats will be used.
+
+
 
 ## 🔗 `file_sharing`
 
@@ -77,6 +106,7 @@ Key | Type | Description
 ```
 
 
+
 ## 📂 `folder_creation`
 
 **Description:**
@@ -87,8 +117,9 @@ Enables users to create folders to organize their uploaded files.
 
 None required.
 
-## 📬 `basic_support`
 
+
+## 📬 `basic_support`
 
 **Description:**
 
