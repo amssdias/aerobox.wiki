@@ -31,10 +31,10 @@ If you're new to Aerobox, start here:
 - [[Emails]]
 
 ### 🧠 Core Systems
+- [[Architecture Overview]]
 - [[Aerobox Features]]
 - [[Plans & Feature System]]
 - [[File Sharing System]]
-- [[Architecture Overview]]
 - [[Cloud Storage System]]
 - [[Background Tasks (Celery)]]
 
