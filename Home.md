@@ -34,8 +34,8 @@ If you're new to Aerobox, start here:
 - [[Architecture Overview]]
 - [[Aerobox Features]]
 - [[Plans & Feature System]]
-- [[File Sharing System]]
 - [[Cloud Storage System]]
+- [[File Sharing System]]
 - [[Background Tasks (Celery)]]
 
 ### 🔐 Security & Access
