@@ -105,6 +105,8 @@ Key | Type | Description
 }
 ```
 
+For more info: [Documentation](https://github.com/amssdias/aerobox/wiki/File-Sharing-System)
+
 
 
 ## 📂 `folder_creation`
