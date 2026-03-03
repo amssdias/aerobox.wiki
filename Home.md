@@ -1,24 +1,64 @@
 # 🏠 Aerobox Wiki
 
 Welcome to the **Aerobox Wiki**! 🚀  
-Here, you'll find detailed documentation on how to install, configure, and use Aerobox.  
+This documentation explains how to install, configure, and understand Aerobox’s core systems.
 
-## 📚 Table of Contents  
-
-### 📌 **Setup & Installation**
-- [Installation & Setup](https://github.com/amssdias/aerobox/wiki/Installation-&-Setup)
-- [Docker Setup](https://github.com/amssdias/aerobox/wiki/%F0%9F%90%B3-Docker-Documentation)
-- [Environment Variables](https://github.com/amssdias/aerobox/wiki/Installation-&-Setup#2%EF%B8%8F%E2%83%A3-configure-environment-variables)
-
-### ⚙️ **Configuration**
-- [AWS Credentials & S3 Storage](https://github.com/amssdias/aerobox/wiki/AWS-S3)
-- [Stripe API & Webhooks](https://github.com/amssdias/aerobox/wiki/%F0%9F%92%B3-Stripe)
-- [Email & Mailtrap Setup](https://github.com/amssdias/aerobox/wiki/Emails)
+> **Aerobox** is a Dropbox-like cloud storage platform built with Django + DRF, AWS S3, Stripe subscriptions, Redis, and Celery.
 
 
-## 🚀 Quick Start  
 
-If you're new to Aerobox, start here:  
-👉 **[Installation & Setup](https://github.com/amssdias/aerobox/wiki/Installation-&-Setup)**  
+## 🚀 Quick Start
 
-Happy coding! 🎉  
+If you're new to Aerobox, start here:
+
+- ✅ [[Installation & Setup]]
+- 🐳 [[🐳 Docker Documentation]]
+- 🔧 [[Installation & Setup#2️⃣-configure-environment-variables]]
+
+
+
+## 📚 Documentation Map
+
+### 📌 Getting Started
+- [[Installation & Setup]]
+- [[🐳 Docker Documentation]]
+- [[Installation & Setup#2️⃣-configure-environment-variables]]
+- [[Local Development Workflow]] *(optional page if you add it later)*
+
+### ⚙️ Configuration
+- [[AWS S3]]
+- [[💳 Stripe]]
+- [[Emails]]
+
+### 🧠 Core Systems
+- [[Aerobox Features]]
+- [[Plans & Feature System]]
+- [[File Sharing System]]
+- [[Cloud Storage Architecture]]
+- [[Background Tasks (Celery)]]
+
+### 🔐 Security & Access
+- [[Authentication & Permissions]]
+- [[ShareLink Security Rules]]
+- [[Rate Limiting]] *(optional page)*
+
+### 🧪 Development & Quality
+- [[Testing Strategy]]
+- [[CI/CD (GitHub Actions)]]
+
+### 🧩 API
+- [[API Overview]]
+- [[OpenAPI Schema & Docs]]
+- [[Error Handling]]
+
+
+
+## 🧭 Suggested Reading Order (New Contributors)
+
+1. [[Installation & Setup]]
+2. [[Aerobox Features]]
+3. [[Plans & Feature System]]
+4. [[File Sharing System]]
+5. [[Cloud Storage Architecture]]
+6. [[Background Tasks (Celery)]]
+
