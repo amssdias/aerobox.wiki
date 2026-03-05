@@ -12,7 +12,7 @@ This documentation explains how to install, configure, and understand Aerobox’
 If you're new to Aerobox, start here:
 
 - ✅ [[Installation & Setup]]
-- 🐳 [[🐳 Docker Documentation]]
+- 🐳 [[Docker Documentation]]
 - 🔧 [[Installation & Setup#2️⃣-configure-environment-variables]]
 
 
