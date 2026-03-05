@@ -27,7 +27,7 @@ If you're new to Aerobox, start here:
 
 ### ⚙️ Configuration
 - [[AWS S3]]
-- [[💳 Stripe]]
+- [[Stripe]]
 - [[Emails]]
 
 ### 🧠 Core Systems
