@@ -41,7 +41,6 @@ If you're new to Aerobox, start here:
 ### 🔐 Security & Access
 - [[Authentication & Permissions]]
 - [[ShareLink Security Rules]]
-- [[Rate Limiting]] *(optional page)*
 
 ### 🧪 Development & Quality
 - [[Testing Strategy]]
