@@ -21,7 +21,7 @@ If you're new to Aerobox, start here:
 
 ### 📌 Getting Started
 - [[Installation & Setup]]
-- [[🐳 Docker Documentation]]
+- [[Docker Documentation]]
 - [[Installation & Setup#2️⃣-configure-environment-variables]]
 - [[Local Development Workflow]] *(optional page if you add it later)*
 
