@@ -105,17 +105,17 @@ Replace <your-value> placeholders with actual values for your setup.
 ### Build Only
 
 ```docker
-docker-compose -f docker-compose.dev.yml build
+docker-compose -f deployments/development/docker-compose.dev.yml build
 ```
 
 ### Build and Run the Containers
 
 ```docker
-docker-compose -f docker-compose.dev.yml up
+docker-compose -f deployments/development/docker-compose.dev.yml up
 ```
 
 ### Stop the Containers
 
 ```docker
-docker-compose -f docker-compose.dev.yml stop
+docker-compose -f deployments/development/docker-compose.dev.yml stop
 ```
